@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jade Chronicles — The Jade Promise Story Archive & Art Packs</title>
+  <meta name="description" content="Official episode chronicle, character dossiers, and hand-crafted visual novel background packs for The Jade Promise." />
+  <style>
+    :root {
+      --paper: #F6F2E9;
+      --paper-card: #FFFDF8;
+      --jade: #235347;
+      --jade-deep: #173A31;
+      --jade-soft: #E5EFEA;
+      --seal: #A93226;
+      --ink: #1B2220;
+      --muted: #535E5A;
+      --border: #D9D2C3;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+    body {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--paper-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      min-height: 44px;
+    }
+    .seal-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--seal);
+      color: #FFFDF8;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.93rem;
+      padding: 10px 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+    }
+    .nav-links a:hover { background: var(--jade-soft); color: var(--jade-deep); }
+    .hero { padding: 48px 0 36px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--jade-soft);
+      color: var(--jade-deep);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      min-width: 44px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-jade { background: var(--jade); color: #FFFDF8; }
+    .btn-jade:hover { background: var(--jade-deep); }
+    .btn-outline { background: var(--paper-card); color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { background: var(--jade-soft); }
+    .art-frame {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(27, 34, 32, 0.06);
+    }
+    .section { padding: 38px 0; }
+    .section h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .tab-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--jade); color: #FFFDF8; border-color: var(--jade); }
+    .reader-box {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .ep-meta { color: var(--seal); font-weight: 600; font-size: 0.88rem; margin-bottom: 8px; }
+    .reader-box h3 { margin: 0 0 12px; font-size: 1.4rem; }
+    .reader-box p { margin: 0 0 12px; max-width: 72ch; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .role-badge {
+      display: inline-block;
+      background: var(--jade-soft);
+      color: var(--jade-deep);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .card h3 { margin: 4px 0; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 36px;
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 32px 0 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="seal-box" aria-hidden="true">玉</span>
+        <span>Jade Chronicles</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#chronicle">Episode Chronicle</a>
+        <a href="#characters">Characters</a>
+        <a href="#packs">Art Packs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Arc 1 Ongoing Serialized Drama</span>
+          <h1>The Jade Promise: Every Oath Has a Price at Dawn.</h1>
+          <p class="lead">
+            Follow Lin Shen and Mei-Ling across the lantern courts of Qinghe in daily continuing chapters,
+            complete with character lore dossiers and painted celadon background packs for storytellers.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-jade" href="https://payhip.com/b/821LO" target="_blank" rel="noopener">Get Arc 1 Story Kit ($9)</a>
+            <a class="btn btn-outline" href="https://jadechronicles.itch.io/porcelain-seal-visual-novel-ui-ink-wash-scenes-vol-1" target="_blank" rel="noopener">VN UI Kit on itch.io ($5)</a>
+            <a class="btn btn-outline" href="#chronicle">Read Chapters</a>
+          </div>
+        </div>
+        <figure class="art-frame" style="margin:0;">
+          <svg viewBox="0 0 460 280" style="display:block;width:100%;height:auto;" role="img" aria-label="Celadon mountain pagoda ink-wash illustration">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E7EFEA" />
+                <stop offset="100%" stop-color="#F6F2E9" />
+              </linearGradient>
+            </defs>
+            <rect width="460" height="280" rx="8" fill="url(#sky)" />
+            <circle cx="350" cy="72" r="34" fill="#FFFDF8" opacity="0.92" />
+            <path d="M0 205 Q105 130 215 178 T460 155 L460 280 L0 280 Z" fill="#89A89C" opacity="0.45" />
+            <path d="M0 228 Q140 165 270 210 T460 198 L460 280 L0 280 Z" fill="#235347" opacity="0.78" />
+            <rect x="206" y="138" width="48" height="44" fill="#173A31" />
+            <path d="M192 140 L230 116 L268 140 Z" fill="#173A31" />
+            <path d="M200 120 L230 98 L260 120 Z" fill="#235347" />
+            <circle cx="230" cy="158" r="6" fill="#E8A85A" />
+            <rect x="392" y="214" width="38" height="38" rx="4" fill="#A93226" />
+            <text x="411" y="239" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#FFFDF8">玉</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section id="chronicle" class="section">
+      <h2>Arc 1 Episode Chronicle</h2>
+      <p class="sub">Select a chapter below to read the canon recap and cliffhanger hook without losing track of the court intrigue.</p>
+      <div class="tab-row" role="tablist" aria-label="Episodes">
+        <button class="tab-btn active" type="button" data-ep="0">Episode 1: The Broken Seal</button>
+        <button class="tab-btn" type="button" data-ep="1">Episode 2: Lanterns on the Canal</button>
+        <button class="tab-btn" type="button" data-ep="2">Episode 3: The Ledger of Ash</button>
+      </div>
+      <article class="reader-box" id="epReader" aria-live="polite"></article>
+    </section>
+
+    <section id="characters" class="section">
+      <h2>Court Character Dossiers</h2>
+      <p class="sub">Key loyalties and unspoken debts shaping Arc 1 of The Jade Promise.</p>
+      <div class="grid-3">
+        <article class="card">
+          <span class="role-badge">Protagonist</span>
+          <h3>Lin Shen</h3>
+          <p>Disgraced junior archivist who remembers every imperial seal ever forged in the western pavilion.</p>
+        </article>
+        <article class="card">
+          <span class="role-badge">Strategist</span>
+          <h3>Lady Mei-Ling</h3>
+          <p>Keeper of the Lantern Guild whose merchant barges hide letters the chancellor ordered burned.</p>
+        </article>
+        <article class="card">
+          <span class="role-badge">Rival</span>
+          <h3>Chancellor Gao</h3>
+          <p>Architect of the winter salt tariff who needs the missing half of the jade pendant before the solstice.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="packs" class="section">
+      <h2>Visual Novel & Wallpaper Packs</h2>
+      <p class="sub">Cohesive celadon ink-wash scenes, dialogue frames, and desktop wallpapers for indie creators.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <span class="role-badge">Story & Art Kit • $9</span>
+            <h3>The Jade Promise — Arc 1 Story Kit</h3>
+            <p>Complete Qinghe Lantern Court episode lore, character dossiers, and celadon ink-wash scene plates in crisp 16:9.</p>
+          </div>
+          <a class="btn btn-jade" href="https://payhip.com/b/821LO" target="_blank" rel="noopener">Buy on Payhip — $9</a>
+        </article>
+        <article class="card">
+          <div>
+            <span class="role-badge">UI & Scenes • $5</span>
+            <h3>Porcelain & Seal VN UI Kit (Vol. 1)</h3>
+            <p>Clean nine-slice dialogue frames, choice ribbons, chapter crests, and ink-wash scenes ready for Ren'Py, Unity & Godot.</p>
+          </div>
+          <a class="btn btn-jade" href="https://jadechronicles.itch.io/porcelain-seal-visual-novel-ui-ink-wash-scenes-vol-1" target="_blank" rel="noopener">Buy on itch.io — $5</a>
+        </article>
+        <article class="card">
+          <div>
+            <span class="role-badge">Full Catalog</span>
+            <h3>Jade Chronicles Digital Shop</h3>
+            <p>Browse all upcoming Arc 1 story expansions, background packs, and seasonal court-drama creator bundles.</p>
+          </div>
+          <a class="btn btn-outline" href="https://payhip.com/JadeChroniclesStudio" target="_blank" rel="noopener">Visit Payhip Storefront</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Jade Chronicles — Story Archive for The Jade Promise & Indie Visual Novel Creators.
+    </div>
+  </footer>
+
+  <script>
+    const episodes = [
+      {
+        meta: 'Arc 1, Chapter 1: Qinghe Imperial Archive',
+        title: 'The Broken Seal',
+        p1: 'During the first autumn downpour, Lin Shen discovers a cracked celadon jade seal tucked inside a tax ledger marked for incineration. The seal bears a date three nights before his father vanished from the ministry.',
+        p2: 'Before he can copy the inscription, footsteps echo along the covered corridor. Lady Mei-Ling steps out of the rain holding the matching half, and a warning that the palace gates lock at midnight.'
+      },
+      {
+        meta: 'Arc 1, Chapter 2: West Canal Barges',
+        title: 'Lanterns on the Canal',
+        p1: 'Hidden beneath silk crates on a lantern barge, Lin Shen deciphers the faded names of four salt magistrates who signed the winter treaty. One name has been scratched out with a bronze hairpin.',
+        p2: 'As patrol boats sweep the canal with oil lamps, Mei-Ling drops a decoy lantern into the current, forcing Chancellor Gao’s guards south while they slip toward the abandoned observatory.'
+      },
+      {
+        meta: 'Arc 1, Chapter 3: The Old Observatory',
+        title: 'The Ledger of Ash',
+        p1: 'Inside the dusty astronomy tower, the twin jade halves unlock a hidden floor compartment holding an untouched brass scroll tube. Its contents reveal the salt shortage was staged to bankrupt the northern prefectures.',
+        p2: 'Just as Lin Shen lifts the scroll, the courtyard lanterns flare crimson below: Chancellor Gao has arrived in person, offering Mei-Ling a royal pardon if she hands over the archivist before dawn.'
+      }
+    ];
+    const box = document.getElementById('epReader');
+    function renderEp(idx) {
+      const ep = episodes[idx];
+      box.innerHTML = `<div class="ep-meta">${ep.meta}</div><h3>${ep.title}</h3><p>${ep.p1}</p><p>${ep.p2}</p>`;
+    }
+    document.querySelectorAll('.tab-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        renderEp(Number(b.dataset.ep));
+      });
+    });
+    renderEp(0);
+  </script>
+</body>
+</html>
